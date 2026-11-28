@@ -39,20 +39,6 @@ html {
   scrollbar-color: #3a2c4b var(--page);
 }
 
-/* Lenis drives scrolling itself; native smooth scroll would fight it. */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
 html:has(.site-dialog[open]) {
   overflow: hidden;
 }
@@ -160,16 +146,14 @@ main {
   transition:
     background-color var(--motion-normal) var(--ease-out),
     border-color var(--motion-normal) var(--ease-out),
-    box-shadow var(--motion-normal) var(--ease-out),
-    backdrop-filter var(--motion-normal) var(--ease-out);
+    box-shadow var(--motion-normal) var(--ease-out);
 }
 
+/* Solid instead of a backdrop blur: the blur is recomputed on every scroll frame. */
 .site-header[data-scrolled="true"] .header-inner {
   border-color: var(--line);
-  background: rgb(14 10 20 / 0.78);
+  background: rgb(14 10 20 / 0.94);
   box-shadow: 0 10px 40px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .brand {
@@ -340,7 +324,6 @@ main {
   border: 1px solid var(--line-strong);
   background: rgb(255 255 255 / 0.04);
   color: var(--text);
-  backdrop-filter: blur(8px);
 }
 
 @media (hover: hover) {
@@ -610,9 +593,8 @@ main {
   padding: 0.75rem 1.1rem 0.75rem 0.75rem;
   border: 1px solid var(--line-strong);
   border-radius: 1rem;
-  background: rgb(16 12 22 / 0.75);
+  background: rgb(20 15 27 / 0.96);
   box-shadow: 0 20px 40px rgb(0 0 0 / 0.5);
-  backdrop-filter: blur(14px);
   animation: float 6s ease-in-out infinite;
 }
 
